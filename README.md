@@ -15,6 +15,14 @@ configs:
     path: extract/private/holdout.csv
 ---
 
+<!-- dataset-factory:links -->
+**Dataset Factory · v-c8653ad597fc31da**
+
+[Dataset website](https://earino.github.io/factory-usda-secretarial-disaster-contiguous-upgrade/versions/v-c8653ad597fc31da/) · [GitHub release](https://github.com/earino/factory-usda-secretarial-disaster-contiguous-upgrade/releases/tag/v-c8653ad597fc31da) · [Hugging Face](https://huggingface.co/datasets/earino/factory-usda-secretarial-disaster-contiguous-upgrade/tree/v-c8653ad597fc31da) · [Catalogue](https://earino.github.io/dataset-factory-site/)
+
+Artifact: 33119b21cac675ef91add90ab1142b77502a705b0b9798569405da96fe38868d
+<!-- /dataset-factory:links -->
+
 # Contiguous-to-primary escalation in USDA Secretarial disaster designations
 
 Will a county first named as a contiguous county in a Secretarial disaster designation be approved as a primary county later in the same crop year?
