@@ -1,0 +1,53 @@
+{
+  "name": "usda-secretarial-disaster-contiguous-upgrade",
+  "description": "Will a county first named as a contiguous county in a Secretarial disaster designation be approved as a primary county later in the same crop year?",
+  "target": "primary_upgrade",
+  "positive_label": 1,
+  "id_columns": [
+    "record_id"
+  ],
+  "columns": [
+    "record_id",
+    "crop_year_start",
+    "primary_upgrade",
+    "state",
+    "approval_month",
+    "approval_day_of_year",
+    "hazard_drought",
+    "hazard_flood",
+    "hazard_freeze",
+    "hazard_fire",
+    "hazard_heat",
+    "fast_track",
+    "state_designations_to_date",
+    "state_primary_counties_to_date",
+    "approval_date",
+    "county",
+    "designation_number"
+  ],
+  "rows": {
+    "train": 3973,
+    "eval": 1042,
+    "holdout": 1117
+  },
+  "positive_rate": {
+    "train": 0.35112006040775234,
+    "eval": 0.3502879078694818,
+    "holdout": 0.4870188003581021
+  },
+  "split": {
+    "eval": {
+      "end": "2021-01-01T00:00:00.000",
+      "start": "2020-01-01T00:00:00.000"
+    },
+    "holdout": {
+      "end": "2023-01-01T00:00:00.000",
+      "start": "2022-01-01T00:00:00.000"
+    },
+    "train": {
+      "end": "2019-01-01T00:00:00.000",
+      "start": "2015-01-01T00:00:00.000"
+    }
+  },
+  "split_description": "Fixed chronological split by crop year with purge gaps: train 2015-2018; embargo 2019; validation 2020; embargo 2021; test 2022. Crop years 2023-2025 are reserved for a later refresh and are not used. All rows for a county in a held-out crop year stay in that split."
+}

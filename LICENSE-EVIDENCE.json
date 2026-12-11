@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "terms_url": "https://www.fsa.usda.gov/help/policies-and-links",
+  "terms_sha256": "a348bb82062da60097b676e8090114b3ce314141ad63a8018e02dda614e6c924",
+  "documentation_url": "https://www.fsa.usda.gov/resources/disaster-assistance-program/disaster-designation-information",
+  "documentation_sha256": "f7abe6402bd09a322d6f52a0075ab66afa6d8c227ed9c71ae20709a8b970aa84",
+  "quoted_excerpt": "Most information presented on the FSA Web site is considered public domain information. Public domain information may be freely distributed or copied, but use of appropriate byline/photo/image credits is requested.",
+  "excerpt_found": true,
+  "excerpt_match": "contiguous",
+  "scope": "Captured publisher bytes and quote presence; semantic applicability reviewed separately"
+}

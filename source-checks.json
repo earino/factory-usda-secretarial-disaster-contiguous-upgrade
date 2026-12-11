@@ -1,0 +1,256 @@
+{
+  "checks": [
+    {
+      "check": "publisher index page lists annual workbook files",
+      "observed": "workbook links 14 and crop years resolved [2015, 2016, 2017, 2018, 2020, 2022]",
+      "expected": "the FSA disaster designation page exposes xlsx or xls annual METADATA workbook links",
+      "passed": true
+    },
+    {
+      "check": "publisher workbook resolved for crop year 2015",
+      "observed": "url https://www.fsa.usda.gov/sites/default/files/documents/METADATA_CY2015_SEC_YTD.xlsx with sha256 2077b86e8c040c249e3911fb54488cd5f3b80ce7d16bd5aee233ab9693432900, local name 2015_candidate_0_METADATA_CY2015_SEC_YTD.xlsx and size 541356",
+      "expected": "a real FSA annual designation workbook for this crop year fetched through the supplied fetch helper",
+      "passed": true
+    },
+    {
+      "check": "publisher workbook resolved for crop year 2016",
+      "observed": "url https://www.fsa.usda.gov/sites/default/files/documents/METADATA_CY2016_SEC_YTD.xlsx with sha256 d6da687673f329eb7810011e9870087e354e7de325052f6fe28caaa0e3b3f35e, local name 2016_candidate_0_METADATA_CY2016_SEC_YTD.xlsx and size 505449",
+      "expected": "a real FSA annual designation workbook for this crop year fetched through the supplied fetch helper",
+      "passed": true
+    },
+    {
+      "check": "publisher workbook resolved for crop year 2017",
+      "observed": "url https://www.fsa.usda.gov/sites/default/files/documents/METADATA_CY2017_SEC_YTD_20180618.xlsx with sha256 bbedc7a391bda3fda233acfb2a75e24647a65d24f0f75514ded2d35a736b2dae, local name 2017_candidate_0_METADATA_CY2017_SEC_YTD_20180618.xlsx and size 855140",
+      "expected": "a real FSA annual designation workbook for this crop year fetched through the supplied fetch helper",
+      "passed": true
+    },
+    {
+      "check": "publisher workbook resolved for crop year 2018",
+      "observed": "url https://www.fsa.usda.gov/sites/default/files/documents/METADATA_CY2018_SEC_YTD.xlsx with sha256 9314fe44090666398295bbd443e052dd7fc06d8ec1eff0f20f77cc7a3b761e84, local name 2018_candidate_0_METADATA_CY2018_SEC_YTD.xlsx and size 513613",
+      "expected": "a real FSA annual designation workbook for this crop year fetched through the supplied fetch helper",
+      "passed": true
+    },
+    {
+      "check": "publisher workbook resolved for crop year 2020",
+      "observed": "url https://www.fsa.usda.gov/sites/default/files/documents/METADATA_CY2020_SEC_YTD.xlsx with sha256 8057491611a329fc87c7562fa4135fff9947792f78e87640edc9ee70ef44a0a6, local name 2020_candidate_0_METADATA_CY2020_SEC_YTD.xlsx and size 514827",
+      "expected": "a real FSA annual designation workbook for this crop year fetched through the supplied fetch helper",
+      "passed": true
+    },
+    {
+      "check": "publisher workbook resolved for crop year 2022",
+      "observed": "url https://www.fsa.usda.gov/sites/default/files/documents/METADATA_CY2022_SEC_YTD.xlsx with sha256 9020088c88ff1c5afb25117f8df2824d9a9c0558243b4d4b3daf4c4fc022430e, local name 2022_candidate_0_METADATA_CY2022_SEC_YTD.xlsx and size 633450",
+      "expected": "a real FSA annual designation workbook for this crop year fetched through the supplied fetch helper",
+      "passed": true
+    },
+    {
+      "check": "crop-year column resolved for workbook 2015",
+      "observed": "resolved year column CROP DISASTER YEAR with total rows 4053, rows excluded by the year filter 0, observed year value counts {'2015': 4053} and retained rows whose Approval date calendar year differs from the workbook year 279",
+      "expected": "a year column named CROP DISASTER YEAR in older workbooks or CALENDAR DISASTER YEAR in newer workbooks, resolved by header name; the frozen rule keeps rows whose value equals the workbook crop year",
+      "passed": true
+    },
+    {
+      "check": "workbook structure for crop year 2015",
+      "observed": "sheet SUMMARY, retained rows 4053, rows excluded by the year filter 0, designation code counts {'2': 2596, '1': 1457}, column mapping {'fips': 'FIPS', 'county': 'County', 'state': 'State', 'designation_code': 'Designation Code', 'designation_number': 'Designation Number', 'approval_date': 'Approval date', 'description': 'Description of disaster', 'crop_year': 'CROP DISASTER YEAR', 'hazard_drought': 'DROUGHT', 'hazard_flood': 'FLOOD, Flash flooding', 'hazard_freeze': 'Frost, FREEZE', 'hazard_fire': 'Fire, Wildfire', 'hazard_heat': 'Heat, Excessive heat High temp. (incl. low humidity)'} and raw hazard token vocabulary {'hazard_drought': {'1': 2487, '0': 1566}, 'hazard_flood': {'0': 2829, '1': 1224}, 'hazard_freeze': {'0': 3816, '1': 237}, 'hazard_fire': {'1': 2061, '0': 1992}, 'hazard_heat': {'1': 2361, '0': 1692}}",
+      "expected": "SUMMARY-style sheet with the required designation fields present; retained rows match the workbook crop year; every designation code recorded so codes outside the population rule are counted rather than dropped",
+      "passed": true
+    },
+    {
+      "check": "CY2015 source example row",
+      "observed": "FIPS 04001, County Apache, State Arizona, Designation Code 1, Designation Number S3783, Approval date 2015-02-04, Description of disaster Drought-FAST TRACK",
+      "expected": "FIPS 04001, County Apache, State Arizona, Designation Code 1, Designation Number S3783, Approval date 2015-02-04, Description of disaster containing FAST TRACK",
+      "passed": true
+    },
+    {
+      "check": "first-touch contiguous population for crop year 2015",
+      "observed": "eligible rows 1049, positives 369 and later primary approvals censored from state cumulative features 409",
+      "expected": "nonempty population with a binary upgrade target and no scored label event inside the cumulative features",
+      "passed": true
+    },
+    {
+      "check": "causal state cumulative counts for crop year 2015",
+      "observed": "state decision dates recomputed 17 with later primary approvals censored 409",
+      "expected": "recomputation from rows approved on or before each decision date matches the stored counts, and no population county later primary approval enters a cumulative count",
+      "passed": true
+    },
+    {
+      "check": "crop-year column resolved for workbook 2016",
+      "observed": "resolved year column CROP DISASTER YEAR with total rows 3349, rows excluded by the year filter 0, observed year value counts {'2016': 3349} and retained rows whose Approval date calendar year differs from the workbook year 390",
+      "expected": "a year column named CROP DISASTER YEAR in older workbooks or CALENDAR DISASTER YEAR in newer workbooks, resolved by header name; the frozen rule keeps rows whose value equals the workbook crop year",
+      "passed": true
+    },
+    {
+      "check": "workbook structure for crop year 2016",
+      "observed": "sheet SUMMARY, retained rows 3349, rows excluded by the year filter 0, designation code counts {'2': 2392, '1': 957}, column mapping {'fips': 'FIPS', 'county': 'County', 'state': 'State', 'designation_code': 'Designation Code', 'designation_number': 'Designation Number', 'approval_date': 'Approval date', 'description': 'Description of disaster', 'crop_year': 'CROP DISASTER YEAR', 'hazard_drought': 'DROUGHT', 'hazard_flood': 'FLOOD, Flash flooding', 'hazard_freeze': 'Frost, FREEZE', 'hazard_fire': 'Fire, Wildfire', 'hazard_heat': 'Heat, Excessive heat High temp. (incl. low humidity)'} and raw hazard token vocabulary {'hazard_drought': {'1': 2428, '0': 921}, 'hazard_flood': {'0': 2847, '1': 502}, 'hazard_freeze': {'0': 3135, '1': 214}, 'hazard_fire': {'1': 2120, '0': 1229}, 'hazard_heat': {'1': 2221, '0': 1128}}",
+      "expected": "SUMMARY-style sheet with the required designation fields present; retained rows match the workbook crop year; every designation code recorded so codes outside the population rule are counted rather than dropped",
+      "passed": true
+    },
+    {
+      "check": "first-touch contiguous population for crop year 2016",
+      "observed": "eligible rows 1031, positives 404 and later primary approvals censored from state cumulative features 431",
+      "expected": "nonempty population with a binary upgrade target and no scored label event inside the cumulative features",
+      "passed": true
+    },
+    {
+      "check": "causal state cumulative counts for crop year 2016",
+      "observed": "state decision dates recomputed 18 with later primary approvals censored 431",
+      "expected": "recomputation from rows approved on or before each decision date matches the stored counts, and no population county later primary approval enters a cumulative count",
+      "passed": true
+    },
+    {
+      "check": "crop-year column resolved for workbook 2017",
+      "observed": "resolved year column CROP DISASTER YEAR with total rows 2813, rows excluded by the year filter 0, observed year value counts {'2017': 2813} and retained rows whose Approval date calendar year differs from the workbook year 163",
+      "expected": "a year column named CROP DISASTER YEAR in older workbooks or CALENDAR DISASTER YEAR in newer workbooks, resolved by header name; the frozen rule keeps rows whose value equals the workbook crop year",
+      "passed": true
+    },
+    {
+      "check": "workbook structure for crop year 2017",
+      "observed": "sheet SUMMARY, retained rows 2813, rows excluded by the year filter 0, designation code counts {'2': 1718, '1': 1095}, column mapping {'fips': 'FIPS', 'county': 'County', 'state': 'State', 'designation_code': 'Designation Code', 'designation_number': 'Designation Number', 'approval_date': 'Approval date', 'description': 'Description of disaster', 'crop_year': 'CROP DISASTER YEAR', 'hazard_drought': 'DROUGHT', 'hazard_flood': 'FLOOD, Flash flooding', 'hazard_freeze': 'Frost, FREEZE', 'hazard_fire': 'Fire, Wildfire', 'hazard_heat': 'Heat, Excessive heat High temp. (incl. low humidity)'} and raw hazard token vocabulary {'hazard_drought': {'1': 1747, '0': 1066}, 'hazard_flood': {'0': 2407, '1': 406}, 'hazard_freeze': {'0': 2571, '1': 242}, 'hazard_fire': {'0': 2813}, 'hazard_heat': {'0': 2807, '1': 6}}",
+      "expected": "SUMMARY-style sheet with the required designation fields present; retained rows match the workbook crop year; every designation code recorded so codes outside the population rule are counted rather than dropped",
+      "passed": true
+    },
+    {
+      "check": "first-touch contiguous population for crop year 2017",
+      "observed": "eligible rows 777, positives 210 and later primary approvals censored from state cumulative features 240",
+      "expected": "nonempty population with a binary upgrade target and no scored label event inside the cumulative features",
+      "passed": true
+    },
+    {
+      "check": "causal state cumulative counts for crop year 2017",
+      "observed": "state decision dates recomputed 18 with later primary approvals censored 240",
+      "expected": "recomputation from rows approved on or before each decision date matches the stored counts, and no population county later primary approval enters a cumulative count",
+      "passed": true
+    },
+    {
+      "check": "crop-year column resolved for workbook 2018",
+      "observed": "resolved year column CROP DISASTER YEAR with total rows 3778, rows excluded by the year filter 0, observed year value counts {'2018': 3778} and retained rows whose Approval date calendar year differs from the workbook year 674",
+      "expected": "a year column named CROP DISASTER YEAR in older workbooks or CALENDAR DISASTER YEAR in newer workbooks, resolved by header name; the frozen rule keeps rows whose value equals the workbook crop year",
+      "passed": true
+    },
+    {
+      "check": "workbook structure for crop year 2018",
+      "observed": "sheet SUMMARY, retained rows 3778, rows excluded by the year filter 0, designation code counts {'2': 2569, '1': 1209}, column mapping {'fips': 'FIPS', 'county': 'County', 'state': 'State', 'designation_code': 'Designation Code', 'designation_number': 'Designation Number', 'approval_date': 'Approval date', 'description': 'Description of disaster', 'crop_year': 'CROP DISASTER YEAR', 'hazard_drought': 'DROUGHT', 'hazard_flood': 'FLOOD, Flash flooding', 'hazard_freeze': 'Frost, FREEZE', 'hazard_fire': 'Fire, Wildfire', 'hazard_heat': 'Heat, Excessive heat High temp. (incl. low humidity)'} and raw hazard token vocabulary {'hazard_drought': {'1': 2353, '0': 1425}, 'hazard_flood': {'0': 2918, '1': 860}, 'hazard_freeze': {'0': 3696, '1': 82}, 'hazard_fire': {'0': 3761, '1': 17}, 'hazard_heat': {'0': 3760, '1': 18}}",
+      "expected": "SUMMARY-style sheet with the required designation fields present; retained rows match the workbook crop year; every designation code recorded so codes outside the population rule are counted rather than dropped",
+      "passed": true
+    },
+    {
+      "check": "first-touch contiguous population for crop year 2018",
+      "observed": "eligible rows 1116, positives 412 and later primary approvals censored from state cumulative features 434",
+      "expected": "nonempty population with a binary upgrade target and no scored label event inside the cumulative features",
+      "passed": true
+    },
+    {
+      "check": "causal state cumulative counts for crop year 2018",
+      "observed": "state decision dates recomputed 18 with later primary approvals censored 434",
+      "expected": "recomputation from rows approved on or before each decision date matches the stored counts, and no population county later primary approval enters a cumulative count",
+      "passed": true
+    },
+    {
+      "check": "crop-year column resolved for workbook 2020",
+      "observed": "resolved year column CROP DISASTER YEAR with total rows 3657, rows excluded by the year filter 0, observed year value counts {'2020': 3657} and retained rows whose Approval date calendar year differs from the workbook year 359",
+      "expected": "a year column named CROP DISASTER YEAR in older workbooks or CALENDAR DISASTER YEAR in newer workbooks, resolved by header name; the frozen rule keeps rows whose value equals the workbook crop year",
+      "passed": true
+    },
+    {
+      "check": "workbook structure for crop year 2020",
+      "observed": "sheet SUMMARY, retained rows 3657, rows excluded by the year filter 0, designation code counts {'2': 2719, '1': 938}, column mapping {'fips': 'FIPS', 'county': 'County', 'state': 'State', 'designation_code': 'Designation Code', 'designation_number': 'Designation Number', 'approval_date': 'Approval date', 'description': 'Description of disaster', 'crop_year': 'CROP DISASTER YEAR', 'hazard_drought': 'DROUGHT', 'hazard_flood': 'FLOOD, Flash flooding', 'hazard_freeze': 'Frost, FREEZE', 'hazard_fire': 'Fire, Wildfire', 'hazard_heat': 'Heat, Excessive heat High temp. (incl. low humidity)'} and raw hazard token vocabulary {'hazard_drought': {'1': 2629, '0': 1028}, 'hazard_flood': {'0': 3396, '1': 261}, 'hazard_freeze': {'0': 3329, '1': 328}, 'hazard_fire': {'0': 3644, '1': 13}, 'hazard_heat': {'0': 3611, '1': 46}}",
+      "expected": "SUMMARY-style sheet with the required designation fields present; retained rows match the workbook crop year; every designation code recorded so codes outside the population rule are counted rather than dropped",
+      "passed": true
+    },
+    {
+      "check": "first-touch contiguous population for crop year 2020",
+      "observed": "eligible rows 1042, positives 365 and later primary approvals censored from state cumulative features 378",
+      "expected": "nonempty population with a binary upgrade target and no scored label event inside the cumulative features",
+      "passed": true
+    },
+    {
+      "check": "causal state cumulative counts for crop year 2020",
+      "observed": "state decision dates recomputed 18 with later primary approvals censored 378",
+      "expected": "recomputation from rows approved on or before each decision date matches the stored counts, and no population county later primary approval enters a cumulative count",
+      "passed": true
+    },
+    {
+      "check": "crop-year column resolved for workbook 2022",
+      "observed": "resolved year column CALENDAR DISASTER YEAR with total rows 4954, rows excluded by the year filter 62, observed year value counts {'2022': 4892, '2023': 62} and retained rows whose Approval date calendar year differs from the workbook year 437",
+      "expected": "a year column named CROP DISASTER YEAR in older workbooks or CALENDAR DISASTER YEAR in newer workbooks, resolved by header name; the frozen rule keeps rows whose value equals the workbook crop year",
+      "passed": true
+    },
+    {
+      "check": "workbook structure for crop year 2022",
+      "observed": "sheet SUMMARY, retained rows 4892, rows excluded by the year filter 62, designation code counts {'2': 3215, '1': 1677}, column mapping {'fips': 'FIPS', 'county': 'County', 'state': 'State', 'designation_code': 'Designation Code', 'designation_number': 'Designation Number', 'approval_date': 'Approval date', 'description': 'Description of disaster', 'crop_year': 'CALENDAR DISASTER YEAR', 'hazard_drought': 'DROUGHT', 'hazard_flood': 'FLOOD, Flash flooding', 'hazard_freeze': 'Frost, FREEZE', 'hazard_fire': 'Fire, Wildfire', 'hazard_heat': 'Heat, Excessive heat High temp. (incl. low humidity)'} and raw hazard token vocabulary {'hazard_drought': {'1': 4009, '0': 945}, 'hazard_flood': {'0': 4820, '1': 134}, 'hazard_freeze': {'0': 4609, '1': 345}, 'hazard_fire': {'0': 4954}, 'hazard_heat': {'0': 4486, '1': 468}}",
+      "expected": "SUMMARY-style sheet with the required designation fields present; retained rows match the workbook crop year; every designation code recorded so codes outside the population rule are counted rather than dropped",
+      "passed": true
+    },
+    {
+      "check": "first-touch contiguous population for crop year 2022",
+      "observed": "eligible rows 1117, positives 544 and later primary approvals censored from state cumulative features 572",
+      "expected": "nonempty population with a binary upgrade target and no scored label event inside the cumulative features",
+      "passed": true
+    },
+    {
+      "check": "causal state cumulative counts for crop year 2022",
+      "observed": "state decision dates recomputed 18 with later primary approvals censored 572",
+      "expected": "recomputation from rows approved on or before each decision date matches the stored counts, and no population county later primary approval enters a cumulative count",
+      "passed": true
+    },
+    {
+      "check": "stable ID uniqueness",
+      "observed": "duplicate record_id count 0",
+      "expected": "zero duplicate record_id values",
+      "passed": true
+    },
+    {
+      "check": "binary target values",
+      "observed": "target values [0, 1]",
+      "expected": "target values only 0 and 1",
+      "passed": true
+    },
+    {
+      "check": "binary hazard and fast_track features",
+      "observed": "all values are 0 or 1",
+      "expected": "binary flag features with no coerced missing value",
+      "passed": true
+    },
+    {
+      "check": "state designation count lower bound",
+      "observed": "minimum 1",
+      "expected": "at least 1",
+      "passed": true
+    },
+    {
+      "check": "state primary county count lower bound",
+      "observed": "minimum 0",
+      "expected": "nonnegative integer count of counties primary from their first designation",
+      "passed": true
+    },
+    {
+      "check": "approval month range",
+      "observed": "1 through 12",
+      "expected": "1 through 12",
+      "passed": true
+    },
+    {
+      "check": "approval day of year range",
+      "observed": "2 through 357",
+      "expected": "1 through 366",
+      "passed": true
+    },
+    {
+      "check": "written split train",
+      "observed": "rows 3973, positives 1395 and columns ['record_id', 'crop_year_start', 'primary_upgrade', 'state', 'approval_month', 'approval_day_of_year', 'hazard_drought', 'hazard_flood', 'hazard_freeze', 'hazard_fire', 'hazard_heat', 'fast_track', 'state_designations_to_date', 'state_primary_counties_to_date', 'approval_date', 'county', 'designation_number']",
+      "expected": "declared columns, sorted rows, nonempty positive class",
+      "passed": true
+    },
+    {
+      "check": "written split eval",
+      "observed": "rows 1042, positives 365 and columns ['record_id', 'crop_year_start', 'primary_upgrade', 'state', 'approval_month', 'approval_day_of_year', 'hazard_drought', 'hazard_flood', 'hazard_freeze', 'hazard_fire', 'hazard_heat', 'fast_track', 'state_designations_to_date', 'state_primary_counties_to_date', 'approval_date', 'county', 'designation_number']",
+      "expected": "declared columns, sorted rows, nonempty positive class",
+      "passed": true
+    },
+    {
+      "check": "written split holdout",
+      "observed": "rows 1117, positives 544 and columns ['record_id', 'crop_year_start', 'primary_upgrade', 'state', 'approval_month', 'approval_day_of_year', 'hazard_drought', 'hazard_flood', 'hazard_freeze', 'hazard_fire', 'hazard_heat', 'fast_track', 'state_designations_to_date', 'state_primary_counties_to_date', 'approval_date', 'county', 'designation_number']",
+      "expected": "declared columns, sorted rows, nonempty positive class",
+      "passed": true
+    }
+  ]
+}

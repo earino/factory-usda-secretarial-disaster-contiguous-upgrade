@@ -1,0 +1,411 @@
+{
+  "schema": "factory-1",
+  "dataset": "usda-secretarial-disaster-contiguous-upgrade",
+  "version": "v-c8653ad597fc31da",
+  "artifact_version": "33119b21cac675ef91add90ab1142b77502a705b0b9798569405da96fe38868d",
+  "assets": {
+    "LICENSE-EVIDENCE.json": {
+      "sha256": "6d052557f1981c82421c7a12df263b9adbbf9f10ab295719f7bf6d05d557f5bd",
+      "bytes": 784,
+      "asset_name": "LICENSE-EVIDENCE.json"
+    },
+    "LICENSE.md": {
+      "sha256": "7696cef611177454e1ba0ca39ed4b457f2249f3a1a535f33c9cc7fb70797b4a1",
+      "bytes": 1093,
+      "asset_name": "LICENSE.md"
+    },
+    "README.md": {
+      "sha256": "3b897fbd632610001bf0cf5b6ff86559ea9f465ec911505c02d8824d592c946d",
+      "bytes": 5724,
+      "asset_name": "README.md"
+    },
+    "SOURCES.json": {
+      "sha256": "e7a7e2a120c66609752ba2a475009b6df03a0e4d65657994d26e71b06f797129",
+      "bytes": 2957,
+      "asset_name": "SOURCES.json"
+    },
+    "evaluation.json": {
+      "sha256": "d57c6e4a850c7d8cf92f129d05f0ef8b7cb219e3d8e83374039593ba348504eb",
+      "bytes": 1380,
+      "asset_name": "evaluation.json"
+    },
+    "extract/meta.json": {
+      "sha256": "345ca065e85803324b43536a75e76a918fe9e7a3c5b11b572150a1d8cf2c65fa",
+      "bytes": 1539,
+      "asset_name": "extract__meta.json"
+    },
+    "extract/private/holdout.csv": {
+      "sha256": "007157d7a17af5db595d7d3ac9c4cb12e573b19e872ad36392cf2d810a82a087",
+      "bytes": 119092,
+      "asset_name": "extract__private__holdout.csv"
+    },
+    "extract/public/eval.csv": {
+      "sha256": "88de1227e985f281f4e7c3142c9e47f303837b2ab29090481fd64c67bfa3f90b",
+      "bytes": 111115,
+      "asset_name": "extract__public__eval.csv"
+    },
+    "extract/public/train.csv": {
+      "sha256": "14839043234304243d04a9d09715fc45174ac7625899f96b409163cad2c164c3",
+      "bytes": 425200,
+      "asset_name": "extract__public__train.csv"
+    },
+    "extract/quality.json": {
+      "sha256": "c352808cbe1708150a2a5f6d9537c61df30f1de9f068c4375cc3e3135d9959c8",
+      "bytes": 19731,
+      "asset_name": "extract__quality.json"
+    },
+    "get_dataset.py": {
+      "sha256": "fad89222d50f9d9709225c34909be74c591df409c08b8b5951eba9d3cadfdd48",
+      "bytes": 3680,
+      "asset_name": "get_dataset.py"
+    },
+    "qualification.json": {
+      "sha256": "5459eb6701c94f5086f2bf41565e0e9ce4efd2c67fe1594c8b0b9e47062183f9",
+      "bytes": 17798,
+      "asset_name": "qualification.json"
+    },
+    "reproduction/LICENSE-CC0-1.0.txt": {
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "bytes": 7048,
+      "asset_name": "reproduction__LICENSE-CC0-1.0.txt"
+    },
+    "reproduction/LICENSE-MIT.txt": {
+      "sha256": "56b932ff064e5da113ae10175c8546325f64f26e1ece71683ffcbf8b2304fe1c",
+      "bytes": 1124,
+      "asset_name": "reproduction__LICENSE-MIT.txt"
+    },
+    "reproduction/artifact_scrub.py": {
+      "sha256": "8c663253e691a7b8751f9c853b40a3752a833360caafb1ea8e8f534e64af4b68",
+      "bytes": 11369,
+      "asset_name": "reproduction__artifact_scrub.py"
+    },
+    "reproduction/build.py": {
+      "sha256": "5c434f5e689c864731925e98e018acd12b55461810ab661180e98df311622718",
+      "bytes": 36606,
+      "asset_name": "reproduction__build.py"
+    },
+    "reproduction/construction.json": {
+      "sha256": "ef8147d2e712bdcb9c01ac10b009bc3d721d89b378d4b8cb9b047f3f1a545ff0",
+      "bytes": 21303,
+      "asset_name": "reproduction__construction.json"
+    },
+    "reproduction/dataset_package.py": {
+      "sha256": "c2364defe58dcc99322be59a1bb04894ce00e823ce37afeb37bc31012f744327",
+      "bytes": 7927,
+      "asset_name": "reproduction__dataset_package.py"
+    },
+    "reproduction/dataset_run.py": {
+      "sha256": "8085fae14d6e93b852e692e18c1ef72113a3601f48f78901b6d1ae6db278de57",
+      "bytes": 12381,
+      "asset_name": "reproduction__dataset_run.py"
+    },
+    "reproduction/get_dataset.py": {
+      "sha256": "fad89222d50f9d9709225c34909be74c591df409c08b8b5951eba9d3cadfdd48",
+      "bytes": 3680,
+      "asset_name": "reproduction__get_dataset.py"
+    },
+    "reproduction/leakage_battery.py": {
+      "sha256": "adbf7ee0aca0012b78cc1f1e4aeb968a23717cae30f66a02e080215e75f830e3",
+      "bytes": 17379,
+      "asset_name": "reproduction__leakage_battery.py"
+    },
+    "reproduction/provenance.json": {
+      "sha256": "9e815fd1f76bfdd5f7504a2d93682ed7b5bba7840fc3e65d8c9b0817139c4ee0",
+      "bytes": 573,
+      "asset_name": "reproduction__provenance.json"
+    },
+    "reproduction/qualify_dataset.py": {
+      "sha256": "bff6d43d0904182e2612c32bab702e41addbf389904a236c209e78be39e37a6b",
+      "bytes": 66067,
+      "asset_name": "reproduction__qualify_dataset.py"
+    },
+    "reproduction/recovery_recipes.py": {
+      "sha256": "f64c542fcda232169c95ace17421b45275194b934938c0ea4c9b68e6f844ad0e",
+      "bytes": 17609,
+      "asset_name": "reproduction__recovery_recipes.py"
+    },
+    "reproduction/requirements.txt": {
+      "sha256": "5c72f3268174d20364624f76680e189c408a05dba2e7b8cfe12d077b3865e7f0",
+      "bytes": 160,
+      "asset_name": "reproduction__requirements.txt"
+    },
+    "reproduction/source.json": {
+      "sha256": "590e1ae15c14fc02b6a9ddf4953e9ac689f5b2f0fd4427f88cad93452d5a8d48",
+      "bytes": 17735,
+      "asset_name": "reproduction__source.json"
+    },
+    "reproduction/source_io.py": {
+      "sha256": "0c60eed4968cd342148efbaac7e4fa98f00708d8e6c14c0929928687b9af1ea3",
+      "bytes": 5607,
+      "asset_name": "reproduction__source_io.py"
+    },
+    "reproduction/train.py": {
+      "sha256": "a3c6bcf13735bc85c52129ded68f839090dffdc266ebc3810dc61b2e6ea5e7e8",
+      "bytes": 2500,
+      "asset_name": "reproduction__train.py"
+    },
+    "reproduction/validate.py": {
+      "sha256": "b597e7f84fed614e64b4a86fbecbd6ec0145916a24d0d221a796586976418e7b",
+      "bytes": 1277,
+      "asset_name": "reproduction__validate.py"
+    },
+    "reproduction/validate.sh": {
+      "sha256": "3f06ca48f11c2e05d331b4d8394284925de660c1d4b086d2f8243959e83b7e6d",
+      "bytes": 482,
+      "asset_name": "reproduction__validate.sh"
+    },
+    "source-checks.json": {
+      "sha256": "18b5031c494d1453863c3d550fd35ca3836ef7d90e78a25d0562ef8de13f5961",
+      "bytes": 21257,
+      "asset_name": "source-checks.json"
+    },
+    "source-snapshot.tar.gz": {
+      "sha256": "74e387f04c71ffff36d79f0c74a96cf03bc2fc91fc26ab1a0259bc43ba28f031",
+      "bytes": 1689924,
+      "asset_name": "source-snapshot.tar.gz"
+    },
+    "verify_dataset.py": {
+      "sha256": "f4a4bb7f565cdbd075c520621f881876b491eaed91a5e6e70afb31e4753f9834",
+      "bytes": 1276,
+      "asset_name": "verify_dataset.py"
+    }
+  },
+  "source": {
+    "attribution": "U.S. Department of Agriculture, Farm Service Agency.",
+    "citation": "",
+    "documentation_url": "https://www.fsa.usda.gov/resources/disaster-assistance-program/disaster-designation-information",
+    "license": "Public domain in the United States \u2014 U.S. Government work under 17 U.S.C. 105; FSA states FSA-site information is public domain; no worldwide dedication, foreign copyright may apply.",
+    "publisher": "U.S. Department of Agriculture, Farm Service Agency (FSA)",
+    "redistribution": true,
+    "terms_excerpt": "Most information presented on the FSA Web site is considered public domain information. Public domain information may be freely distributed or copied, but use of appropriate byline/photo/image credits is requested.",
+    "terms_url": "https://www.fsa.usda.gov/help/policies-and-links",
+    "urls": [
+      "https://www.fsa.usda.gov/sites/default/files/2025-01/METADATA_CY2024_SEC_YTD_20250115_Revision.xlsx",
+      "https://www.fsa.usda.gov/sites/default/files/documents/METADATA_CY2015_SEC_YTD.xlsx"
+    ]
+  },
+  "task": {
+    "decision_user": "A crop-lending, extension or disaster-assistance analyst tracking a county that has just been named contiguous, who needs to anticipate whether the designation will escalate to primary status and what that implies for assistance eligibility and the geographic spread of the declared disaster.",
+    "features": [
+      {
+        "availability": "First-touch row",
+        "evidence_url": "https://www.fsa.usda.gov/sites/default/files/2025-01/METADATA_CY2024_SEC_YTD_20250115_Revision.xlsx",
+        "meaning": "State or territory name on the first-touch contiguous row.",
+        "name": "state"
+      },
+      {
+        "availability": "First-touch row",
+        "evidence_url": "https://www.fsa.usda.gov/sites/default/files/2025-01/METADATA_CY2024_SEC_YTD_20250115_Revision.xlsx",
+        "meaning": "Calendar month of the first-touch Approval date.",
+        "name": "approval_month"
+      },
+      {
+        "availability": "First-touch row",
+        "evidence_url": "https://www.fsa.usda.gov/sites/default/files/2025-01/METADATA_CY2024_SEC_YTD_20250115_Revision.xlsx",
+        "meaning": "Day of year of the first-touch Approval date, capturing seasonality of designation activity.",
+        "name": "approval_day_of_year"
+      },
+      {
+        "availability": "First-touch row; header checked per workbook; missing or non-binary fails rather than becoming 0",
+        "evidence_url": "https://www.fsa.usda.gov/sites/default/files/2025-01/METADATA_CY2024_SEC_YTD_20250115_Revision.xlsx",
+        "meaning": "1 if the DROUGHT hazard-flag column holds 1 on the first-touch row, else 0.",
+        "name": "hazard_drought"
+      },
+      {
+        "availability": "First-touch row; header checked per workbook; missing or non-binary fails rather than becoming 0",
+        "evidence_url": "https://www.fsa.usda.gov/sites/default/files/2025-01/METADATA_CY2024_SEC_YTD_20250115_Revision.xlsx",
+        "meaning": "1 if the FLOOD, Flash flooding hazard-flag column holds 1 on the first-touch row, else 0.",
+        "name": "hazard_flood"
+      },
+      {
+        "availability": "First-touch row; header checked per workbook; missing or non-binary fails rather than becoming 0",
+        "evidence_url": "https://www.fsa.usda.gov/sites/default/files/2025-01/METADATA_CY2024_SEC_YTD_20250115_Revision.xlsx",
+        "meaning": "1 if the Frost, FREEZE hazard-flag column holds 1 on the first-touch row, else 0.",
+        "name": "hazard_freeze"
+      },
+      {
+        "availability": "First-touch row; header checked per workbook; missing or non-binary fails rather than becoming 0",
+        "evidence_url": "https://www.fsa.usda.gov/sites/default/files/2025-01/METADATA_CY2024_SEC_YTD_20250115_Revision.xlsx",
+        "meaning": "1 if the Fire, Wildfire hazard-flag column holds 1 on the first-touch row, else 0.",
+        "name": "hazard_fire"
+      },
+      {
+        "availability": "First-touch row; header checked per workbook; missing or non-binary fails rather than becoming 0",
+        "evidence_url": "https://www.fsa.usda.gov/sites/default/files/2025-01/METADATA_CY2024_SEC_YTD_20250115_Revision.xlsx",
+        "meaning": "1 if the Heat, Excessive heat hazard-flag column holds 1 on the first-touch row, else 0.",
+        "name": "hazard_heat"
+      },
+      {
+        "availability": "First-touch row; normalized phrase FAST TRACK; missing Description fails rather than becoming 0",
+        "evidence_url": "https://www.fsa.usda.gov/sites/default/files/documents/METADATA_CY2015_SEC_YTD.xlsx",
+        "meaning": "1 if the Description of disaster contains the normalized phrase FAST TRACK.",
+        "name": "fast_track"
+      },
+      {
+        "availability": "Causal at each decision date: only records approved on or before that date are read, and later primary approvals of population counties are censored",
+        "evidence_url": "https://www.fsa.usda.gov/sites/default/files/2025-01/METADATA_CY2024_SEC_YTD_20250115_Revision.xlsx",
+        "meaning": "Count of distinct Designation Numbers in the same state and crop year on designation records approved on or before the decision date, after removing later primary approvals that form the scored outcome of a population county.",
+        "name": "state_designations_to_date"
+      },
+      {
+        "availability": "Causal at each decision date: only records approved on or before that date are read, and later primary approvals of population counties are censored",
+        "evidence_url": "https://www.fsa.usda.gov/sites/default/files/2025-01/METADATA_CY2024_SEC_YTD_20250115_Revision.xlsx",
+        "meaning": "Count of distinct FIPS codes in the same state and crop year with a primary designation record approved on or before the decision date, after removing later primary approvals that form the scored outcome of a population county; it therefore measures counties that were primary from their first designation, not total primary breadth.",
+        "name": "state_primary_counties_to_date"
+      }
+    ],
+    "outcome_horizon": "From the day after the first contiguous approval through the last Approval date recorded for that crop year in the annual workbook. This can run into the following calendar year; the CY2019 workbook contains rows approved 2020-08-10 for crop year 2019.",
+    "population": "U.S. county and territory county-equivalent units whose earliest crop-year designation row (minimum Approval date) carries Designation Code = 2. Units whose earliest row is Designation Code = 1 are excluded, and same-day ties are excluded if any Designation Code = 1 row exists on that earliest date, because the outcome is already realized at the decision instant.",
+    "prediction_time": "The Approval date of the county's earliest designation row for the crop year (the first-touch contiguous designation), evaluated at the close of that date. Only rows with Approval date on or before that date are used for features.",
+    "question": "Will a county first named as a contiguous county in a Secretarial disaster designation be approved as a primary county later in the same crop year?",
+    "simple_references": "Majority-class base rate for the upgrade label; state and hazard-type base rates; calendar controls for approval month and day of year. A prior-crop-year final designation status is a possible persistence baseline, but it is not shipped because its outcome window may not be closed by the current decision date and it is not a model feature.",
+    "split_policy": "Fixed chronological split by crop year with purge gaps: train 2015-2018; embargo 2019; validation 2020; embargo 2021; test 2022. Crop years 2023-2025 are reserved for a later refresh and are not used. All rows for a county in a held-out crop year stay in that split.",
+    "target": "1 if the same FIPS code and CROP DISASTER YEAR contains any row with Designation Code = 1 and Approval date strictly later than the decision date; 0 otherwise.",
+    "usefulness": "The label is a future administrative escalation, not a copied field: the model must combine hazard type, seasonality, geography and contemporaneous state-level designation activity to separate counties that will later be upgraded from those that remain contiguous. A persistence or majority baseline cannot recover the timing of the later primary row."
+  },
+  "rows": {
+    "train": 3973,
+    "eval": 1042,
+    "holdout": 1117
+  },
+  "evaluation_contract": {
+    "access": "isolated_rows",
+    "cross_row_audit": {
+      "auxiliary_files_review": "Only public/train.csv, public/eval.csv and private/holdout.csv with the declared columns are written.",
+      "probes": [],
+      "rationale": "Rows are county-crop-year units; state-level features read only same-state records approved on or before each decision date, and every later primary approval that forms a population county's label is censored from those counts, so no scored row's target is recoverable from another row's features."
+    },
+    "feature_evidence": {
+      "approval_date": {
+        "availability": "First-touch row; decision instant",
+        "source": "Approval date column in the FSA annual workbook",
+        "status": "verified"
+      },
+      "approval_day_of_year": {
+        "availability": "First-touch row",
+        "source": "Derived from Approval date",
+        "status": "verified"
+      },
+      "approval_month": {
+        "availability": "First-touch row",
+        "source": "Derived from Approval date",
+        "status": "verified"
+      },
+      "county": {
+        "availability": "First-touch row",
+        "source": "County column in the FSA annual workbook",
+        "status": "verified"
+      },
+      "crop_year_start": {
+        "availability": "Known at decision time",
+        "source": "Constructed from CROP DISASTER YEAR in the FSA annual workbook",
+        "status": "verified"
+      },
+      "designation_number": {
+        "availability": "First-touch row; carried as text, never used as a model input",
+        "source": "Designation Number column in the FSA annual workbook",
+        "status": "verified"
+      },
+      "fast_track": {
+        "availability": "First-touch row; normalized phrase FAST TRACK; missing Description fails rather than becoming 0",
+        "source": "Description column in the FSA annual workbook",
+        "status": "verified"
+      },
+      "hazard_drought": {
+        "availability": "First-touch row; header checked per workbook; missing or non-binary fails rather than becoming 0",
+        "source": "DROUGHT column in the FSA annual workbook",
+        "status": "verified"
+      },
+      "hazard_fire": {
+        "availability": "First-touch row; header checked per workbook; missing or non-binary fails rather than becoming 0",
+        "source": "Fire, Wildfire column in the FSA annual workbook",
+        "status": "verified"
+      },
+      "hazard_flood": {
+        "availability": "First-touch row; header checked per workbook; missing or non-binary fails rather than becoming 0",
+        "source": "FLOOD, Flash flooding column in the FSA annual workbook",
+        "status": "verified"
+      },
+      "hazard_freeze": {
+        "availability": "First-touch row; header checked per workbook; missing or non-binary fails rather than becoming 0",
+        "source": "Frost, FREEZE column in the FSA annual workbook",
+        "status": "verified"
+      },
+      "hazard_heat": {
+        "availability": "First-touch row; header checked per workbook; missing or non-binary fails rather than becoming 0",
+        "source": "Heat, Excessive heat column in the FSA annual workbook",
+        "status": "verified"
+      },
+      "record_id": {
+        "availability": "Stable identifier constructed at build time",
+        "source": "Constructed from CROP DISASTER YEAR and FIPS in the FSA annual workbook",
+        "status": "verified"
+      },
+      "state": {
+        "availability": "First-touch row",
+        "source": "State column in the FSA annual workbook",
+        "status": "verified"
+      },
+      "state_designations_to_date": {
+        "availability": "Causal at each decision date: only records approved on or before that date are read, and later primary approvals of population counties are censored",
+        "source": "Derived from same-state, same-crop-year Designation Number and Approval date",
+        "status": "verified"
+      },
+      "state_primary_counties_to_date": {
+        "availability": "Causal at each decision date: only records approved on or before that date are read, and later primary approvals of population counties are censored",
+        "source": "Derived from same-state, same-crop-year Designation Code and FIPS",
+        "status": "verified"
+      }
+    },
+    "limitations": [
+      "Current-vintage annual workbooks only; the as-of state at each historical decision date is reconstructed from Approval date, and later revisions cannot be undone.",
+      "No formal codebook defines the 26 hazard columns or Description; header phrases are mapped from the task evidence and checked per workbook at build time.",
+      "The label is an administrative Secretarial action, not a pure biophysical outcome.",
+      "County-crop-year rows repeat counties across years; chronological splits plus embargo years reduce but do not eliminate serial and spatial dependence.",
+      "Designation breadth varies across crop years, so base rates and feature distributions shift across splits.",
+      "No dataset-specific licence text is posted; reuse rests on USDA public-domain statements and U.S. Government work status.",
+      "FIPS codes change over time, including Connecticut planning regions; FIPS values are kept as strings, zero-padded to five characters when shorter.",
+      "Same-day first-touch ties with any Designation Code 1 row are excluded; same-day Designation Code 2 ties select the lowest Designation Number deterministically.",
+      "The state cumulative features are censored: later primary approvals that define a population county's label are excluded from the same-state counts, so state_primary_counties_to_date counts only counties that were primary from their first designation and understates total primary breadth.",
+      "The prior-crop-year persistence baseline is not shipped because its outcome window may not be closed by a current first-touch date and it is not a model feature.",
+      "Embargo crop years 2019 and 2021 are excluded; crop years 2023-2025 are reserved and not used."
+    ],
+    "selection": {
+      "evidence": "The decision instant is the first-touch Approval date; population eligibility uses the earliest Designation Code 2 row and excludes same-day Designation Code 1 ties, while strictly later Designation Code 1 rows define the target only.",
+      "kind": "prediction_time"
+    },
+    "training_label_timing": "unverified",
+    "use": "retrospective_research",
+    "vintage": {
+      "evidence": "The FSA annual workbooks are current-vintage revisions; no as-of historical archive is published.",
+      "kind": "current_snapshot"
+    }
+  },
+  "limitations": [
+    "Only current-vintage annual workbooks are published; the as-of state at a historical decision date is reconstructed from Approval date, so later corrections or amendments to hazard flags or county lists cannot be undone.",
+    "Field documentation is the workbook header row plus the page's one-line designation-code note; there is no formal codebook defining the 26 hazard columns or the Description field.",
+    "The label is an administrative action by the Secretary of Agriculture following a governor's request and loss assessment, not a pure biophysical outcome.",
+    "County-crop-year rows repeat counties across years; chronological splits plus embargo years reduce but do not eliminate serial and spatial dependence, so evaluation should report county-clustered uncertainty.",
+    "Designation breadth varies sharply across years (CY2015 has 1,295 primary and 680 contiguous counties; CY2024 has 1,127 and 727), so base rates and feature distributions shift across splits.",
+    "No dataset-specific licence text is posted; reuse rests on USDA's site-wide public-domain statement and 17 U.S.C. 105 rather than on a separate licence grant.",
+    "FIPS codes change over time (for example Connecticut's 2022 switch from counties to planning regions) and territory county-equivalents appear in some years, so cross-year FIPS harmonization is required.",
+    "Fast-track drought designations dominate some crop years and share nearly identical hazard flags, which limits variation in the hazard features.",
+    "Some later primary rows may be amendments or extensions of the same Designation Number rather than a wholly separate disaster; this should be checked during construction and documented in the release.",
+    "Current-vintage annual workbooks only; the as-of state at each historical decision date is reconstructed from Approval date, and later revisions cannot be undone.",
+    "No formal codebook defines the 26 hazard columns or Description; header phrases are mapped from the task evidence and checked per workbook at build time.",
+    "The label is an administrative Secretarial action, not a pure biophysical outcome.",
+    "County-crop-year rows repeat counties across years; chronological splits plus embargo years reduce but do not eliminate serial and spatial dependence.",
+    "Designation breadth varies across crop years, so base rates and feature distributions shift across splits.",
+    "No dataset-specific licence text is posted; reuse rests on USDA public-domain statements and U.S. Government work status.",
+    "FIPS codes change over time, including Connecticut planning regions; FIPS values are kept as strings, zero-padded to five characters when shorter.",
+    "Same-day first-touch ties with any Designation Code 1 row are excluded; same-day Designation Code 2 ties select the lowest Designation Number deterministically.",
+    "The state cumulative features are censored: later primary approvals that define a population county's label are excluded from the same-state counts, so state_primary_counties_to_date counts only counties that were primary from their first designation and understates total primary breadth.",
+    "The prior-crop-year persistence baseline is not shipped because its outcome window may not be closed by a current first-touch date and it is not a model feature.",
+    "Embargo crop years 2019 and 2021 are excluded; crop years 2023-2025 are reserved and not used.",
+    "No uncertainty interval; observed differences do not establish universal headroom"
+  ],
+  "qualification": {
+    "gate_version": "1.6.1",
+    "ok": true
+  }
+}

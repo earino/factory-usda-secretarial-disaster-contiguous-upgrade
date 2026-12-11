@@ -1,0 +1,178 @@
+{
+  "construction": {
+    "access_recipe": "Download the annual Secretarial workbook for each crop year from the FSA Disaster Designation Information page (for example the CY2024 revision and the CY2015 file). Read the SUMMARY sheet with pandas.read_excel(dtype={'FIPS': str}); zero-pad FIPS to five characters because spreadsheet numeric formatting can drop leading zeros; strip whitespace from column names; parse Approval date with a mixed-format parser because newer files use ISO dates and older files may use M/D/YY; keep rows whose CROP DISASTER YEAR equals the workbook crop year; coerce Designation Code to integer; sort by FIPS, Approval date, Designation Number.",
+    "expected_size": "Each annual workbook is a single sheet of roughly 3,500-4,500 county-designation rows (the extracted tables were about 0.85-0.98 million characters per year). The CY2024 map summary reports 1,127 primary and 727 contiguous counties; CY2015 reports 1,295 primary and 680 contiguous counties. The first-touch contiguous population across 2015-2022 is expected in the low thousands of rows per crop year, with the exact count to be computed at construction.",
+    "format": "One XLSX or XLS workbook per crop year, single SUMMARY sheet, one row per county-designation record, roughly 32-34 columns.",
+    "source_examples": "CY2024 row: FIPS=01001, County=Autauga, State=Alabama, Designation Code=2, Designation Number=S5666, DROUGHT=1, Approval date=2024-03-25, Description=Drought-FAST TRACK, CROP DISASTER YEAR=2024. CY2015 row: FIPS=04001, County=Apache, State=Arizona, Designation Code=1, Designation Number=S3783, Approval date=2015-02-04, Begin Date=2015-01-01, End Date=N/A, Description=Drought-FAST TRACK, CROP DISASTER YEAR=2015."
+  },
+  "dataset_id": "usda-secretarial-disaster-contiguous-upgrade",
+  "evidence": [
+    {
+      "claim": "FSA publishes the annual workbooks as state-and-county records of designations made by the U.S. Secretary of Agriculture and defines code 1 as primary and code 2 as contiguous.",
+      "quote": "State and County Level Records of Disaster Designation Information Made By the US Secretary of Agriculture (county designation codes: 1=primary county, 2=contiguous county):",
+      "url": "https://www.fsa.usda.gov/resources/disaster-assistance-program/disaster-designation-information"
+    },
+    {
+      "claim": "The CY2024 workbook exposes FIPS/county/state identifiers, designation code and number, hazard-flag columns, approval date, description and crop disaster year.",
+      "quote": "FIPS | County | State | Designation Code | Designation Number",
+      "url": "https://www.fsa.usda.gov/sites/default/files/2025-01/METADATA_CY2024_SEC_YTD_20250115_Revision.xlsx"
+    },
+    {
+      "claim": "The CY2015 workbook uses the same designation-code schema, allowing multiple crop years to be stacked.",
+      "quote": "04001 | Apache | Arizona | 1 | S3783",
+      "url": "https://www.fsa.usda.gov/sites/default/files/documents/METADATA_CY2015_SEC_YTD.xlsx"
+    },
+    {
+      "claim": "A crop-year 2019 designation appears with a 2020-08-10 approval date, so the outcome window can extend into the following calendar year.",
+      "quote": "2020-08-10 | 2019-04-12 | 2019-11-30 | freeze, excessive rain, and flooding | 2019",
+      "url": "https://www.fsa.usda.gov/sites/default/files/documents/METADATA_CY2019_SEC_YTD.xlsx"
+    },
+    {
+      "claim": "The CY2024 text summary reports 1,127 primary counties, showing a large positive-capable population per crop year.",
+      "quote": "Primary Counties: 1127",
+      "url": "https://www.fsa.usda.gov/sites/default/files/2024-10/ALL_CROP_CY2024_20241023.txt"
+    },
+    {
+      "claim": "FSA, the publishing agency, states that most information on the FSA site is public domain and may be freely distributed or copied with byline credit.",
+      "quote": "Most information presented on the FSA Web site is considered public domain information. Public domain information may be freely distributed or copied, but use of appropriate byline/photo/image credits is requested.",
+      "url": "https://www.fsa.usda.gov/help/policies-and-links"
+    },
+    {
+      "claim": "FSA specifies the requested attribution as 'U. S. Department of Agriculture, Farm Service Agency.'",
+      "quote": "Attribution may be cited as follows: \"U. S. Department of Agriculture, Farm Service Agency.\"",
+      "url": "https://www.fsa.usda.gov/help/policies-and-links"
+    },
+    {
+      "claim": "FSA's public-domain statement expressly excludes third-party copyrighted, trademarked, or patented material used with permission, so it does not relicense third-party content.",
+      "quote": "Some materials on the FSA Web site are protected by copyright, trademark, or patent, and/or are provided for personal use only. Such materials are used by FSA with permission, and FSA has made every attempt to identify and clearly label them.",
+      "url": "https://www.fsa.usda.gov/help/policies-and-links"
+    },
+    {
+      "claim": "17 U.S.C. 105(a) supplies the statutory public-domain basis: copyright protection is unavailable for any work of the U.S. Government, without any publisher licence grant.",
+      "quote": "Copyright protection under this title is not available for any work of the United States Government, but the United States Government is not precluded from receiving and holding copyrights transferred to it by assignment, bequest, or otherwise.",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title17/html/USCODE-2024-title17-chap1-sec105.htm"
+    },
+    {
+      "claim": "The House Report defines the covered works as those prepared by federal officers or employees as part of their official duties, which describes the FSA designation records.",
+      "quote": "a work prepared by an officer or employee of the United States Government as part of that person's official duties",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title17/html/USCODE-2024-title17-chap1-sec105.htm"
+    },
+    {
+      "claim": "The public-domain effect is territorial: \u00a7105 is not intended to affect protection of U.S. Government works abroad, so no worldwide dedication can be claimed.",
+      "quote": "The prohibition on copyright protection for United States Government works is not intended to have any effect on protection of these works abroad.",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title17/html/USCODE-2024-title17-chap1-sec105.htm"
+    },
+    {
+      "claim": "FSA's information-policy handbook requires copyright notices for third-party copyrighted material used in FSA publications.",
+      "quote": "Courtesy lines and copyright notices are required for copyrighted materials contributed or loaned for use in FSA publications so that the public will not be misled.",
+      "url": "https://www.fsa.usda.gov/Internet/FSA_File/1-info_r03_a01.pdf"
+    }
+  ],
+  "limitations": [
+    "Only current-vintage annual workbooks are published; the as-of state at a historical decision date is reconstructed from Approval date, so later corrections or amendments to hazard flags or county lists cannot be undone.",
+    "Field documentation is the workbook header row plus the page's one-line designation-code note; there is no formal codebook defining the 26 hazard columns or the Description field.",
+    "The label is an administrative action by the Secretary of Agriculture following a governor's request and loss assessment, not a pure biophysical outcome.",
+    "County-crop-year rows repeat counties across years; chronological splits plus embargo years reduce but do not eliminate serial and spatial dependence, so evaluation should report county-clustered uncertainty.",
+    "Designation breadth varies sharply across years (CY2015 has 1,295 primary and 680 contiguous counties; CY2024 has 1,127 and 727), so base rates and feature distributions shift across splits.",
+    "No dataset-specific licence text is posted; reuse rests on USDA's site-wide public-domain statement and 17 U.S.C. 105 rather than on a separate licence grant.",
+    "FIPS codes change over time (for example Connecticut's 2022 switch from counties to planning regions) and territory county-equivalents appear in some years, so cross-year FIPS harmonization is required.",
+    "Fast-track drought designations dominate some crop years and share nearly identical hazard flags, which limits variation in the hazard features.",
+    "Some later primary rows may be amendments or extensions of the same Designation Number rather than a wholly separate disaster; this should be checked during construction and documented in the release."
+  ],
+  "reason": "USDA's Farm Service Agency publishes annual, no-account Excel workbooks of county-level Secretarial disaster designations (crop years 2012-2026) with approval dates, designation codes and 26 hazard flags. The transition from an initial contiguous-county designation to a later primary designation gives a clean, forward-looking binary label whose decision instant is the first approval date. USDA's own digital-rights statement and 17 U.S.C. 105 support redistribution with attribution; the records are agency-generated factual data with no third-party content.",
+  "source": {
+    "attribution": "U.S. Department of Agriculture, Farm Service Agency.",
+    "citation": "",
+    "documentation_url": "https://www.fsa.usda.gov/resources/disaster-assistance-program/disaster-designation-information",
+    "license": "Public domain in the United States \u2014 U.S. Government work under 17 U.S.C. 105; FSA states FSA-site information is public domain; no worldwide dedication, foreign copyright may apply.",
+    "publisher": "U.S. Department of Agriculture, Farm Service Agency (FSA)",
+    "redistribution": true,
+    "terms_excerpt": "Most information presented on the FSA Web site is considered public domain information. Public domain information may be freely distributed or copied, but use of appropriate byline/photo/image credits is requested.",
+    "terms_url": "https://www.fsa.usda.gov/help/policies-and-links",
+    "urls": [
+      "https://www.fsa.usda.gov/sites/default/files/2025-01/METADATA_CY2024_SEC_YTD_20250115_Revision.xlsx",
+      "https://www.fsa.usda.gov/sites/default/files/documents/METADATA_CY2015_SEC_YTD.xlsx"
+    ]
+  },
+  "task": {
+    "decision_user": "A crop-lending, extension or disaster-assistance analyst tracking a county that has just been named contiguous, who needs to anticipate whether the designation will escalate to primary status and what that implies for assistance eligibility and the geographic spread of the declared disaster.",
+    "features": [
+      {
+        "availability": "First-touch row",
+        "evidence_url": "https://www.fsa.usda.gov/sites/default/files/2025-01/METADATA_CY2024_SEC_YTD_20250115_Revision.xlsx",
+        "meaning": "State or territory name on the first-touch contiguous row.",
+        "name": "state"
+      },
+      {
+        "availability": "First-touch row",
+        "evidence_url": "https://www.fsa.usda.gov/sites/default/files/2025-01/METADATA_CY2024_SEC_YTD_20250115_Revision.xlsx",
+        "meaning": "Calendar month of the first-touch Approval date.",
+        "name": "approval_month"
+      },
+      {
+        "availability": "First-touch row",
+        "evidence_url": "https://www.fsa.usda.gov/sites/default/files/2025-01/METADATA_CY2024_SEC_YTD_20250115_Revision.xlsx",
+        "meaning": "Day of year of the first-touch Approval date, capturing seasonality of designation activity.",
+        "name": "approval_day_of_year"
+      },
+      {
+        "availability": "First-touch row; header checked per workbook; missing or non-binary fails rather than becoming 0",
+        "evidence_url": "https://www.fsa.usda.gov/sites/default/files/2025-01/METADATA_CY2024_SEC_YTD_20250115_Revision.xlsx",
+        "meaning": "1 if the DROUGHT hazard-flag column holds 1 on the first-touch row, else 0.",
+        "name": "hazard_drought"
+      },
+      {
+        "availability": "First-touch row; header checked per workbook; missing or non-binary fails rather than becoming 0",
+        "evidence_url": "https://www.fsa.usda.gov/sites/default/files/2025-01/METADATA_CY2024_SEC_YTD_20250115_Revision.xlsx",
+        "meaning": "1 if the FLOOD, Flash flooding hazard-flag column holds 1 on the first-touch row, else 0.",
+        "name": "hazard_flood"
+      },
+      {
+        "availability": "First-touch row; header checked per workbook; missing or non-binary fails rather than becoming 0",
+        "evidence_url": "https://www.fsa.usda.gov/sites/default/files/2025-01/METADATA_CY2024_SEC_YTD_20250115_Revision.xlsx",
+        "meaning": "1 if the Frost, FREEZE hazard-flag column holds 1 on the first-touch row, else 0.",
+        "name": "hazard_freeze"
+      },
+      {
+        "availability": "First-touch row; header checked per workbook; missing or non-binary fails rather than becoming 0",
+        "evidence_url": "https://www.fsa.usda.gov/sites/default/files/2025-01/METADATA_CY2024_SEC_YTD_20250115_Revision.xlsx",
+        "meaning": "1 if the Fire, Wildfire hazard-flag column holds 1 on the first-touch row, else 0.",
+        "name": "hazard_fire"
+      },
+      {
+        "availability": "First-touch row; header checked per workbook; missing or non-binary fails rather than becoming 0",
+        "evidence_url": "https://www.fsa.usda.gov/sites/default/files/2025-01/METADATA_CY2024_SEC_YTD_20250115_Revision.xlsx",
+        "meaning": "1 if the Heat, Excessive heat hazard-flag column holds 1 on the first-touch row, else 0.",
+        "name": "hazard_heat"
+      },
+      {
+        "availability": "First-touch row; normalized phrase FAST TRACK; missing Description fails rather than becoming 0",
+        "evidence_url": "https://www.fsa.usda.gov/sites/default/files/documents/METADATA_CY2015_SEC_YTD.xlsx",
+        "meaning": "1 if the Description of disaster contains the normalized phrase FAST TRACK.",
+        "name": "fast_track"
+      },
+      {
+        "availability": "Causal at each decision date: only records approved on or before that date are read, and later primary approvals of population counties are censored",
+        "evidence_url": "https://www.fsa.usda.gov/sites/default/files/2025-01/METADATA_CY2024_SEC_YTD_20250115_Revision.xlsx",
+        "meaning": "Count of distinct Designation Numbers in the same state and crop year on designation records approved on or before the decision date, after removing later primary approvals that form the scored outcome of a population county.",
+        "name": "state_designations_to_date"
+      },
+      {
+        "availability": "Causal at each decision date: only records approved on or before that date are read, and later primary approvals of population counties are censored",
+        "evidence_url": "https://www.fsa.usda.gov/sites/default/files/2025-01/METADATA_CY2024_SEC_YTD_20250115_Revision.xlsx",
+        "meaning": "Count of distinct FIPS codes in the same state and crop year with a primary designation record approved on or before the decision date, after removing later primary approvals that form the scored outcome of a population county; it therefore measures counties that were primary from their first designation, not total primary breadth.",
+        "name": "state_primary_counties_to_date"
+      }
+    ],
+    "outcome_horizon": "From the day after the first contiguous approval through the last Approval date recorded for that crop year in the annual workbook. This can run into the following calendar year; the CY2019 workbook contains rows approved 2020-08-10 for crop year 2019.",
+    "population": "U.S. county and territory county-equivalent units whose earliest crop-year designation row (minimum Approval date) carries Designation Code = 2. Units whose earliest row is Designation Code = 1 are excluded, and same-day ties are excluded if any Designation Code = 1 row exists on that earliest date, because the outcome is already realized at the decision instant.",
+    "prediction_time": "The Approval date of the county's earliest designation row for the crop year (the first-touch contiguous designation), evaluated at the close of that date. Only rows with Approval date on or before that date are used for features.",
+    "question": "Will a county first named as a contiguous county in a Secretarial disaster designation be approved as a primary county later in the same crop year?",
+    "simple_references": "Majority-class base rate for the upgrade label; state and hazard-type base rates; calendar controls for approval month and day of year. A prior-crop-year final designation status is a possible persistence baseline, but it is not shipped because its outcome window may not be closed by the current decision date and it is not a model feature.",
+    "split_policy": "Fixed chronological split by crop year with purge gaps: train 2015-2018; embargo 2019; validation 2020; embargo 2021; test 2022. Crop years 2023-2025 are reserved for a later refresh and are not used. All rows for a county in a held-out crop year stay in that split.",
+    "target": "1 if the same FIPS code and CROP DISASTER YEAR contains any row with Designation Code = 1 and Approval date strictly later than the decision date; 0 otherwise.",
+    "usefulness": "The label is a future administrative escalation, not a copied field: the model must combine hazard type, seasonality, geography and contemporaneous state-level designation activity to separate counties that will later be upgraded from those that remain contiguous. A persistence or majority baseline cannot recover the timing of the later primary row."
+  },
+  "title": "Contiguous-to-primary escalation in USDA Secretarial disaster designations",
+  "verdict": "ready"
+}

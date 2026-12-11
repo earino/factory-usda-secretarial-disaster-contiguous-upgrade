@@ -1,0 +1,684 @@
+{
+ "ok": true,
+ "dataset": "/output/extract",
+ "gate_version": "1.6.1",
+ "artifact": {
+  "train": {
+   "file": "public/train.csv",
+   "sha256": "14839043234304243d04a9d09715fc45174ac7625899f96b409163cad2c164c3",
+   "bytes": 425200
+  },
+  "eval": {
+   "file": "public/eval.csv",
+   "sha256": "88de1227e985f281f4e7c3142c9e47f303837b2ab29090481fd64c67bfa3f90b",
+   "bytes": 111115
+  },
+  "holdout": {
+   "file": "private/holdout.csv",
+   "sha256": "007157d7a17af5db595d7d3ac9c4cb12e573b19e872ad36392cf2d810a82a087",
+   "bytes": 119092
+  },
+  "meta.json": {
+   "file": "meta.json",
+   "sha256": "345ca065e85803324b43536a75e76a918fe9e7a3c5b11b572150a1d8cf2c65fa",
+   "bytes": 1539
+  },
+  "quality.json": {
+   "file": "quality.json",
+   "sha256": "c352808cbe1708150a2a5f6d9537c61df30f1de9f068c4375cc3e3135d9959c8",
+   "bytes": 19731
+  },
+  "scanned_files": {
+   "meta.json": "345ca065e85803324b43536a75e76a918fe9e7a3c5b11b572150a1d8cf2c65fa",
+   "private/holdout.csv": "007157d7a17af5db595d7d3ac9c4cb12e573b19e872ad36392cf2d810a82a087",
+   "public/eval.csv": "88de1227e985f281f4e7c3142c9e47f303837b2ab29090481fd64c67bfa3f90b",
+   "public/train.csv": "14839043234304243d04a9d09715fc45174ac7625899f96b409163cad2c164c3",
+   "quality.json": "c352808cbe1708150a2a5f6d9537c61df30f1de9f068c4375cc3e3135d9959c8"
+  },
+  "artifact_version": {
+   "digest": "33119b21cac675ef91add90ab1142b77502a705b0b9798569405da96fe38868d",
+   "components": [
+    "eval",
+    "holdout",
+    "meta.json",
+    "quality.json",
+    "train"
+   ]
+  }
+ },
+ "results": [
+  {
+   "check": "descriptor",
+   "ok": true,
+   "detail": "quality.json loaded for 'usda-secretarial-disaster-contiguous-upgrade'",
+   "evidence": {}
+  },
+  {
+   "check": "battery.exact_recovery",
+   "ok": true,
+   "detail": "Any zero-error exact reconstruction of a scored row blocks qualification",
+   "evidence": {
+    "version": "1.0.0",
+    "ok": true,
+    "input_digest": "99737e776d307717c3aaabd70ab041d013a04541bb8fd3be96e60cf96625dde3",
+    "code": {
+     "artifact_scrub.py": "8c663253e691a7b8751f9c853b40a3752a833360caafb1ea8e8f534e64af4b68",
+     "leakage_battery.py": "adbf7ee0aca0012b78cc1f1e4aeb968a23717cae30f66a02e080215e75f830e3",
+     "recovery_recipes.py": "f64c542fcda232169c95ace17421b45275194b934938c0ea4c9b68e6f844ad0e"
+    },
+    "freeze_sha256": "1f168d6b6c9c53a8e3a7e792ef9c2b079f3abc73811d3bbd8407af6acdc744df",
+    "all_results_sha256": "0356d1fba0dade99bc4b73ef497e37d6532e74a84892d5f50f685df6ad99165e",
+    "detail_files": {
+     "results-0000.jsonl": {
+      "sha256": "db47919d00248b9c5460c5822524403656cd7a32b0b0cca389a14dcfd22c2d2d",
+      "bytes": 156350
+     }
+    },
+    "exact": [],
+    "failures": [],
+    "flags": [
+     {
+      "name": "lookup_unanimous:approval_day_of_year+fast_track",
+      "kind": "supervised",
+      "split": "holdout",
+      "sha256": "2d290851e360a0698c311607a20c47ec9d46f6e4565772b11f0f2912699d38cc",
+      "rows": 1117,
+      "covered": 28,
+      "errors": 0,
+      "auc_covered": 1.0,
+      "auc_full": 0.5244424340416795
+     }
+    ],
+    "flag_count": 1,
+    "attempted": {
+     "statistical": 502,
+     "supervised": 544
+    },
+    "constant_or_uncovered": {
+     "statistical": 155,
+     "supervised": 281
+    },
+    "scope": {
+     "donors": [
+      "self",
+      "all"
+     ],
+     "exploratory_keys": 8,
+     "exploratory_operands": 8,
+     "max_columns": 128,
+     "scored_labels_read": false,
+     "tokens_per_column": 80,
+     "train_labels": "supervised controls only"
+    }
+   }
+  },
+  {
+   "check": "battery.recorded_in_quality",
+   "ok": true,
+   "detail": "Construction must record the computed battery receipt in quality.json; use --record-battery",
+   "evidence": {}
+  },
+  {
+   "check": "artifacts.no_shipped_answers",
+   "ok": true,
+   "detail": "Every generated artifact file is scanned for shipped answer scaffolds",
+   "evidence": {
+    "version": "1.0.1",
+    "ok": true,
+    "files": {
+     "meta.json": "345ca065e85803324b43536a75e76a918fe9e7a3c5b11b572150a1d8cf2c65fa",
+     "private/holdout.csv": "007157d7a17af5db595d7d3ac9c4cb12e573b19e872ad36392cf2d810a82a087",
+     "public/eval.csv": "88de1227e985f281f4e7c3142c9e47f303837b2ab29090481fd64c67bfa3f90b",
+     "public/train.csv": "14839043234304243d04a9d09715fc45174ac7625899f96b409163cad2c164c3",
+     "quality.json": "c352808cbe1708150a2a5f6d9537c61df30f1de9f068c4375cc3e3135d9959c8"
+    },
+    "tree_digest": "dfb6f8032a8c8607ee5c49286ec65819322494fb92453f4044d4451565178284",
+    "findings": [],
+    "finding_count": 0,
+    "truncated": false,
+    "scope": {
+     "identifier_count": 2159,
+     "scored_windows": [
+      [
+       "2020-01-01",
+       "2021-01-01"
+      ],
+      [
+       "2022-01-01",
+       "2023-01-01"
+      ]
+     ],
+     "split_files_excluded": 3,
+     "executes_code": false
+    }
+   }
+  },
+  {
+   "check": "contract.declared",
+   "ok": true,
+   "detail": "evaluation_contract required: intended use, access, vintage and evidence",
+   "evidence": {}
+  },
+  {
+   "check": "contract.scope",
+   "ok": true,
+   "detail": "use='retrospective_research'; access='isolated_rows'; eval is development, holdout is final",
+   "evidence": {}
+  },
+  {
+   "check": "contract.vintage_and_selection",
+   "ok": true,
+   "detail": "Vintage, selection and limitations must be explicit; declarations are not measurements",
+   "evidence": {}
+  },
+  {
+   "check": "contract.label_availability",
+   "ok": true,
+   "detail": "No full-row availability ledger: training-label timing UNVERIFIED; retrospective use only",
+   "evidence": {}
+  },
+  {
+   "check": "contract.every_input_has_availability_evidence",
+   "ok": true,
+   "detail": "Every solver-visible non-target column needs availability evidence; missing: []",
+   "evidence": {}
+  },
+  {
+   "check": "contract.cross_row_review",
+   "ok": true,
+   "detail": "Document applicable cross-row probes and every solver-visible auxiliary file",
+   "evidence": {}
+  },
+  {
+   "check": "leakage.declared_columns",
+   "ok": true,
+   "detail": "every shipped column is declared",
+   "evidence": {
+    "undeclared": []
+   }
+  },
+  {
+   "check": "leakage.answer_source_absent",
+   "ok": true,
+   "detail": "no answer source or post-hoc column is shipped",
+   "evidence": {
+    "shipped_forbidden": []
+   }
+  },
+  {
+   "check": "leakage.every_column_could_be_scored",
+   "ok": true,
+   "detail": "every column was scored for leakage",
+   "evidence": {
+    "unscorable": []
+   }
+  },
+  {
+   "check": "leakage.no_single_column_determines_the_target",
+   "ok": true,
+   "detail": "no shipped column separates the classes on its own",
+   "evidence": {
+    "offenders": [],
+    "high_cardinality": [
+     "county@eval",
+     "county@holdout",
+     "county@train"
+    ],
+    "missing_splits": []
+   }
+  },
+  {
+   "check": "leakage.high_cardinality_declared",
+   "ok": true,
+   "detail": "high-cardinality columns are declared as identifiers or free fields",
+   "evidence": {
+    "undeclared": [],
+    "declared": [
+     "approval_date",
+     "county",
+     "designation_number",
+     "record_id"
+    ]
+   }
+  },
+  {
+   "check": "timing.prediction_time_declared",
+   "ok": true,
+   "detail": "prediction instant is declared",
+   "evidence": {}
+  },
+  {
+   "check": "timing.no_post_hoc_feature",
+   "ok": true,
+   "detail": "no feature is documented as post-hoc",
+   "evidence": {
+    "overlap": []
+   }
+  },
+  {
+   "check": "timing.label_source_is_not_a_feature",
+   "ok": true,
+   "detail": "the label source is not a feature",
+   "evidence": {
+    "source_features": []
+   }
+  },
+  {
+   "check": "timing.every_feature_documented",
+   "ok": true,
+   "detail": "features documented as available 'prediction_time'",
+   "evidence": {
+    "features_documented_at": "prediction_time"
+   }
+  },
+  {
+   "check": "timing.instant_declared",
+   "ok": true,
+   "detail": "prediction instant kind='event_time' citation=True",
+   "evidence": {
+    "prediction_instant": {
+     "citation": "First-touch Approval date in the FSA annual workbook, evaluated at the close of that date",
+     "days_after_period_end": null,
+     "kind": "event_time",
+     "period": null
+    }
+   }
+  },
+  {
+   "check": "timing.publication_lag_measured",
+   "ok": true,
+   "detail": "0 of 0 observed period_end -> published dates are usable",
+   "evidence": {
+    "observations": [],
+    "measured_lag_days": null,
+    "source_kind": "administrative_record"
+   }
+  },
+  {
+   "check": "timing.event_feature_availability_unverified",
+   "ok": true,
+   "detail": "Administrative current-vintage retrospective research: event-time availability UNVERIFIED; no period lag invented",
+   "evidence": {
+    "features_lag_days": null,
+    "instant_lag_days": null,
+    "measured_lag_days": null
+   }
+  },
+  {
+   "check": "timing.instant_accounts_for_publication_lag",
+   "ok": true,
+   "detail": "instant kind is 'event_time' while features publish Noned after the period",
+   "evidence": {
+    "kind": "event_time",
+    "features_lag_days": null
+   }
+  },
+  {
+   "check": "timing.selection_uses_only_available_data",
+   "ok": true,
+   "detail": "row selection declares its latest period as '2015-2022 crop years; 2019 and 2021 embargoed'",
+   "evidence": {
+    "latest_period_used": "2015-2022 crop years; 2019 and 2021 embargoed",
+    "fields": [
+     "CROP DISASTER YEAR",
+     "FIPS",
+     "Approval date",
+     "Designation Code"
+    ],
+    "rule": "For each crop year and FIPS, take the minimum Approval date. Include only units whose earliest date has at least one Designation Code 2 row and no Designation Code 1 row. Strictly later Designation Code 1 rows define the target only and are censored from the state-level cumulative features."
+   }
+  },
+  {
+   "check": "units.measured_columns_declare_unit_and_frame",
+   "ok": true,
+   "detail": "4 measured column(s) declare unit and frame",
+   "evidence": {
+    "measurements": [
+     {
+      "column": "approval_date",
+      "frame": "FSA annual workbook Approval date; calendar date of the administrative designation action",
+      "unit": "date"
+     },
+     {
+      "column": "designation_code",
+      "frame": "FSA workbook Designation Code; 1 primary county, 2 contiguous county",
+      "unit": "code"
+     },
+     {
+      "column": "state_designations_to_date",
+      "frame": "distinct Designation Number values in the same state and crop year with Approval date on or before the decision date, after removing later primary approvals that define a population county label",
+      "unit": "count of distinct designation numbers"
+     },
+     {
+      "column": "state_primary_counties_to_date",
+      "frame": "distinct FIPS values in the same state and crop year with Designation Code 1 and Approval date on or before the decision date, after removing later primary approvals that define a population county label",
+      "unit": "count of distinct FIPS codes"
+     }
+    ]
+   }
+  },
+  {
+   "check": "units.validation_receipt",
+   "ok": true,
+   "detail": "No external threshold, so no unit-validation receipt is required",
+   "evidence": {}
+  },
+  {
+   "check": "splits.time_column_declared",
+   "ok": true,
+   "detail": "split overlap is checked against 'crop_year_start'",
+   "evidence": {}
+  },
+  {
+   "check": "splits.machine_readable_windows",
+   "ok": true,
+   "detail": "train/eval/holdout windows are declared with start/end",
+   "evidence": {
+    "split_windows": {
+     "eval": {
+      "end": "2021-01-01T00:00:00.000",
+      "start": "2020-01-01T00:00:00.000"
+     },
+     "holdout": {
+      "end": "2023-01-01T00:00:00.000",
+      "start": "2022-01-01T00:00:00.000"
+     },
+     "train": {
+      "end": "2019-01-01T00:00:00.000",
+      "start": "2015-01-01T00:00:00.000"
+     }
+    }
+   }
+  },
+  {
+   "check": "splits.files_present",
+   "ok": true,
+   "detail": "all three split files exist",
+   "evidence": {
+    "missing": []
+   }
+  },
+  {
+   "check": "splits.non_empty",
+   "ok": true,
+   "detail": "every split has rows",
+   "evidence": {
+    "train": {
+     "rows": 3973,
+     "positives": 1395,
+     "negatives": 2578,
+     "positive_rate": 0.35112
+    },
+    "eval": {
+     "rows": 1042,
+     "positives": 365,
+     "negatives": 677,
+     "positive_rate": 0.350288
+    },
+    "holdout": {
+     "rows": 1117,
+     "positives": 544,
+     "negatives": 573,
+     "positive_rate": 0.487019
+    }
+   }
+  },
+  {
+   "check": "splits.eval_and_holdout_have_both_classes",
+   "ok": true,
+   "detail": "eval and holdout each contain positives and negatives",
+   "evidence": {
+    "train": {
+     "rows": 3973,
+     "positives": 1395,
+     "negatives": 2578,
+     "positive_rate": 0.35112
+    },
+    "eval": {
+     "rows": 1042,
+     "positives": 365,
+     "negatives": 677,
+     "positive_rate": 0.350288
+    },
+    "holdout": {
+     "rows": 1117,
+     "positives": 544,
+     "negatives": 573,
+     "positive_rate": 0.487019
+    }
+   }
+  },
+  {
+   "check": "splits.positive_events_declared",
+   "ok": true,
+   "detail": "eval and holdout declare positives and distinct events",
+   "evidence": {
+    "declared": {
+     "train": {
+      "positives": 1395,
+      "distinct_events": 124
+     },
+     "eval": {
+      "positives": 365,
+      "distinct_events": 39
+     },
+     "holdout": {
+      "positives": 544,
+      "distinct_events": 31
+     }
+    }
+   }
+  },
+  {
+   "check": "splits.positive_events_match_rows",
+   "ok": true,
+   "detail": "declared positive counts match the rows",
+   "evidence": {
+    "mismatched": []
+   }
+  },
+  {
+   "check": "splits.event_key_column_declared",
+   "ok": true,
+   "detail": "clustered events are counted by 'approval_date' (date part)",
+   "evidence": {}
+  },
+  {
+   "check": "splits.distinct_events_match_rows",
+   "ok": true,
+   "detail": "declared clustered event counts match the rows",
+   "evidence": {
+    "recomputed": {
+     "train": 124,
+     "eval": 39,
+     "holdout": 31
+    },
+    "declared": {
+     "train": {
+      "positives": 1395,
+      "distinct_events": 124
+     },
+     "eval": {
+      "positives": 365,
+      "distinct_events": 39
+     },
+     "holdout": {
+      "positives": 544,
+      "distinct_events": 31
+     }
+    }
+   }
+  },
+  {
+   "check": "splits.enough_clustered_positives",
+   "ok": true,
+   "detail": "eval and holdout carry enough independent positive events to score",
+   "evidence": {
+    "thin": [],
+    "recomputed_events": {
+     "train": 124,
+     "eval": 39,
+     "holdout": 31
+    },
+    "minimums": {
+     "positives": 30,
+     "distinct_events": 20
+    }
+   }
+  },
+  {
+   "check": "splits.rates_not_uniform",
+   "ok": true,
+   "detail": "positive rates are between 0 and 1",
+   "evidence": {
+    "rates": [
+     0.35112,
+     0.350288,
+     0.487019
+    ]
+   }
+  },
+  {
+   "check": "splits.actual_ranges_computed",
+   "ok": true,
+   "detail": "row timestamps found for every split",
+   "evidence": {
+    "ranges": {
+     "train": {
+      "min": "2015-01-01T00:00:00.000",
+      "max": "2018-01-01T00:00:00.000"
+     },
+     "eval": {
+      "min": "2020-01-01T00:00:00.000",
+      "max": "2020-01-01T00:00:00.000"
+     },
+     "holdout": {
+      "min": "2022-01-01T00:00:00.000",
+      "max": "2022-01-01T00:00:00.000"
+     }
+    }
+   }
+  },
+  {
+   "check": "splits.actual_ranges_disjoint",
+   "ok": true,
+   "detail": "the rows of the three splits occupy disjoint periods",
+   "evidence": {
+    "ranges": {
+     "train": {
+      "min": "2015-01-01T00:00:00.000",
+      "max": "2018-01-01T00:00:00.000"
+     },
+     "eval": {
+      "min": "2020-01-01T00:00:00.000",
+      "max": "2020-01-01T00:00:00.000"
+     },
+     "holdout": {
+      "min": "2022-01-01T00:00:00.000",
+      "max": "2022-01-01T00:00:00.000"
+     }
+    },
+    "overlaps": []
+   }
+  },
+  {
+   "check": "splits.rows_within_declared_windows",
+   "ok": true,
+   "detail": "every row falls inside its split's declared window",
+   "evidence": {
+    "windows": {
+     "eval": {
+      "end": "2021-01-01T00:00:00.000",
+      "start": "2020-01-01T00:00:00.000"
+     },
+     "holdout": {
+      "end": "2023-01-01T00:00:00.000",
+      "start": "2022-01-01T00:00:00.000"
+     },
+     "train": {
+      "end": "2019-01-01T00:00:00.000",
+      "start": "2015-01-01T00:00:00.000"
+     }
+    },
+    "ranges": {
+     "train": {
+      "min": "2015-01-01T00:00:00.000",
+      "max": "2018-01-01T00:00:00.000"
+     },
+     "eval": {
+      "min": "2020-01-01T00:00:00.000",
+      "max": "2020-01-01T00:00:00.000"
+     },
+     "holdout": {
+      "min": "2022-01-01T00:00:00.000",
+      "max": "2022-01-01T00:00:00.000"
+     }
+    }
+   }
+  },
+  {
+   "check": "splits.no_cross_split_entities",
+   "ok": true,
+   "detail": "no record_id appears in more than one split",
+   "evidence": {
+    "shared_sample": [],
+    "shared_count": 0
+   }
+  },
+  {
+   "check": "splits.duplicate_entities_within_splits",
+   "ok": true,
+   "detail": "0 repeated-identifier rows within splits, at most the declared 0",
+   "evidence": {
+    "duplicate_rows": {},
+    "declared": 0
+   }
+  },
+  {
+   "check": "runner.layout",
+   "ok": true,
+   "detail": "holdout is private and train/eval are public",
+   "evidence": {}
+  },
+  {
+   "check": "runner.meta_json_keys",
+   "ok": true,
+   "detail": "meta.json carries the keys the runner reads",
+   "evidence": {
+    "keys": [
+     "columns",
+     "description",
+     "id_columns",
+     "name",
+     "positive_label",
+     "positive_rate",
+     "rows",
+     "split",
+     "split_description",
+     "target"
+    ]
+   }
+  },
+  {
+   "check": "runner.meta_matches_files",
+   "ok": true,
+   "detail": "meta.json agrees with the split files",
+   "evidence": {
+    "problems": []
+   }
+  },
+  {
+   "check": "runner.meta_counts_match_files",
+   "ok": true,
+   "detail": "meta rows and rates match the files",
+   "evidence": {}
+  },
+  {
+   "check": "runner.id_columns_are_not_features",
+   "ok": true,
+   "detail": "declared identifiers are not also listed as features",
+   "evidence": {}
+  }
+ ],
+ "failed_checks": []
+}

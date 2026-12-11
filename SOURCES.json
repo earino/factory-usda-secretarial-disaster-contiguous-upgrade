@@ -1,0 +1,65 @@
+{
+  "publisher-terms.snapshot": {
+    "url": "https://www.fsa.usda.gov/help/policies-and-links",
+    "bytes": 76036,
+    "sha256": "a348bb82062da60097b676e8090114b3ce314141ad63a8018e02dda614e6c924",
+    "retrieved_at_unix": 1797011430.549708,
+    "transport_attempts": 1
+  },
+  "publisher-documentation.snapshot": {
+    "url": "https://www.fsa.usda.gov/resources/disaster-assistance-program/disaster-designation-information",
+    "bytes": 143281,
+    "sha256": "f7abe6402bd09a322d6f52a0075ab66afa6d8c227ed9c71ae20709a8b970aa84",
+    "retrieved_at_unix": 1797011431.7705157,
+    "transport_attempts": 1
+  },
+  "fsa_disaster_designation_information.html": {
+    "url": "https://www.fsa.usda.gov/resources/disaster-assistance-program/disaster-designation-information",
+    "bytes": 143281,
+    "sha256": "f7abe6402bd09a322d6f52a0075ab66afa6d8c227ed9c71ae20709a8b970aa84",
+    "retrieved_at_unix": 1797011432.4164937,
+    "transport_attempts": 1
+  },
+  "2015_candidate_0_METADATA_CY2015_SEC_YTD.xlsx": {
+    "url": "https://www.fsa.usda.gov/sites/default/files/documents/METADATA_CY2015_SEC_YTD.xlsx",
+    "bytes": 541356,
+    "sha256": "2077b86e8c040c249e3911fb54488cd5f3b80ce7d16bd5aee233ab9693432900",
+    "retrieved_at_unix": 1797011432.9178095,
+    "transport_attempts": 1
+  },
+  "2016_candidate_0_METADATA_CY2016_SEC_YTD.xlsx": {
+    "url": "https://www.fsa.usda.gov/sites/default/files/documents/METADATA_CY2016_SEC_YTD.xlsx",
+    "bytes": 505449,
+    "sha256": "d6da687673f329eb7810011e9870087e354e7de325052f6fe28caaa0e3b3f35e",
+    "retrieved_at_unix": 1797011433.748392,
+    "transport_attempts": 1
+  },
+  "2017_candidate_0_METADATA_CY2017_SEC_YTD_20180618.xlsx": {
+    "url": "https://www.fsa.usda.gov/sites/default/files/documents/METADATA_CY2017_SEC_YTD_20180618.xlsx",
+    "bytes": 855140,
+    "sha256": "bbedc7a391bda3fda233acfb2a75e24647a65d24f0f75514ded2d35a736b2dae",
+    "retrieved_at_unix": 1797011434.7139604,
+    "transport_attempts": 1
+  },
+  "2018_candidate_0_METADATA_CY2018_SEC_YTD.xlsx": {
+    "url": "https://www.fsa.usda.gov/sites/default/files/documents/METADATA_CY2018_SEC_YTD.xlsx",
+    "bytes": 513613,
+    "sha256": "9314fe44090666398295bbd443e052dd7fc06d8ec1eff0f20f77cc7a3b761e84",
+    "retrieved_at_unix": 1797011435.0557244,
+    "transport_attempts": 1
+  },
+  "2020_candidate_0_METADATA_CY2020_SEC_YTD.xlsx": {
+    "url": "https://www.fsa.usda.gov/sites/default/files/documents/METADATA_CY2020_SEC_YTD.xlsx",
+    "bytes": 514827,
+    "sha256": "8057491611a329fc87c7562fa4135fff9947792f78e87640edc9ee70ef44a0a6",
+    "retrieved_at_unix": 1797011435.9176655,
+    "transport_attempts": 1
+  },
+  "2022_candidate_0_METADATA_CY2022_SEC_YTD.xlsx": {
+    "url": "https://www.fsa.usda.gov/sites/default/files/documents/METADATA_CY2022_SEC_YTD.xlsx",
+    "bytes": 633450,
+    "sha256": "9020088c88ff1c5afb25117f8df2824d9a9c0558243b4d4b3daf4c4fc022430e",
+    "retrieved_at_unix": 1797011436.2902522,
+    "transport_attempts": 1
+  }
+}
